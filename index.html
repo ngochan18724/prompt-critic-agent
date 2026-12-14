@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JD & Project Critic — Prompt Router</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>JD & Project Critic — Prompt Router</h1>
+      <p>Dán JD và mô tả dự án/CV để hệ thống tự tính model phù hợp và "đào" prompt đánh giá thẳng thắn (không cần API key).</p>
+    </header>
+
+    <section class="card">
+      <div class="grid-2">
+        <div class="field">
+          <label for="companyType">Loại hình đơn vị tuyển dụng</label>
+          <select id="companyType">
+            <option value="Tập đoàn / Công ty Product lớn">Tập đoàn / Công ty Product lớn</option>
+            <option value="Công ty Công nghệ / Kỹ thuật (R&D / System)">Công ty Công nghệ / Kỹ thuật (R&D / System)</option>
+            <option value="Công ty Outsourcing / Giải pháp">Công ty Outsourcing / Giải pháp</option>
+            <option value="Startup">Startup</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stageMode">Chế độ chạy prompt</label>
+          <select id="stageMode">
+            <option value="full">1 Lượt tổng hợp sâu (Chấm điểm + Bỏ/Sửa/Thêm + CV + Phỏng vấn)</option>
+            <option value="step1">Vòng 1: Đối chiếu JD & Chấm điểm sơ bộ (Hỏi thêm file cần soi)</option>
+            <option value="step2">Vòng 2: Soi lỗi kỹ thuật & Kế hoạch Bỏ – Sửa – Thêm</option>
+            <option value="step3">Vòng 3: Ghi chép thực nghiệm, README & CV Bullet</option>
+            <option value="step4">Vòng 4: Phỏng vấn thử xoáy vào điểm yếu</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="jdInput">Job Description (JD)</label>
+          <textarea id="jdInput" rows="9" placeholder="Dán toàn bộ JD vào đây..."></textarea>
+        </div>
+        <div class="field">
+          <label for="projectInput">Thông tin Dự án / CV / Code / README</label>
+          <textarea id="projectInput" rows="9" placeholder="Dán mô tả dự án, cấu trúc thư mục, README, thông số đo được hoặc đoạn code chính..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="runBtn" class="btn-primary">Tính Model & Đào Prompt</button>
+        <button id="clearBtn" class="btn-secondary" type="button">Xóa dữ liệu</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <h2>1. Phân tích nhanh & Điều phối Model</h2>
+      <div id="routingSummary" class="routing-box"></div>
+
+      <h3>Đối chiếu từ khóa sơ bộ (JS Client-side — chỉ để tham khảo nhanh)</h3>
+      <div id="keywordMatch" class="keyword-box"></div>
+
+      <div class="output-header">
+        <h2>2. Prompt đã được "đào" sẵn</h2>
+        <div class="quick-links">
+          <button id="copyBtn" class="btn-primary" type="button">Copy Prompt</button>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn-link">Mở Gemini</a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn-link">Mở ChatGPT</a>
+          <a href="https://claude.ai/" target="_blank" rel="noopener" class="btn-link">Mở Claude</a>
+        </div>
+      </div>
+      <textarea id="promptOutput" rows="18" readonly></textarea>
+      <p id="copyStatus" class="status-text"></p>
+    </section>
+  </main>
+
+  <script src="js/router.js"></script>
+  <script src="js/prompts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
